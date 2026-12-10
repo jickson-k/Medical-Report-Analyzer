@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Medical Report Dashboard</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            padding:20px;
+        }
+
+        .header{
+            background:#0d6efd;
+            color:white;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:20px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        textarea{
+            width:100%;
+            height:250px;
+        }
+
+        .btn{
+            background:#0d6efd;
+            color:white;
+            text-decoration:none;
+            padding:10px 20px;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Medical Report Analysis Dashboard</h1>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Patient Information</h2>
+
+            <p><b>File:</b> {{ filename }}</p>
+            <p><b>Name:</b> {{ name }}</p>
+            <p><b>Age:</b> {{ age }}</p>
+            <p><b>Report Type:</b> {{ report_type }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Health Metrics</h2>
+
+            <p><b>Hemoglobin:</b> {{ hemoglobin }}</p>
+            <p><b>Glucose:</b> {{ glucose }}</p>
+            <p><b>Cholesterol:</b> {{ cholesterol }}</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Risk Analysis</h2>
+
+        <p><b>Diabetes:</b> {{ diabetes_risk }}</p>
+
+        <p><b>Cholesterol:</b> {{ cholesterol_risk }}</p>
+
+        <p><b>Hemoglobin:</b> {{ hemoglobin_risk }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Detected Conditions</h2>
+
+        <ul>
+            {% for disease in diseases %}
+                <li>{{ disease }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Summary</h2>
+
+        <ul>
+            {% for item in summary %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Extracted Text</h2>
+
+        <textarea readonly>{{ text }}</textarea>
+
+    </div>
+
+    <div class="card" style="text-align:center;">
+
+        <a href="/" class="btn">
+            Upload Another Report
+        </a>
+
+    </div>
+
+</body>
+
+</html>
